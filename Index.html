@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChantierPro — Présidence du Ministère Public</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F5F6FA;
+  --bg2: #FFFFFF;
+  --bg3: #F1F3F8;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.12);
+  --text: #0D1B2E;
+  --text2: #4A5568;
+  --text3: #94A3B8;
+  --accent: #2563EB;
+  --accent2: #1D4ED8;
+  --green: #16A34A;
+  --green-bg: rgba(22,163,74,0.1);
+  --amber: #D97706;
+  --amber-bg: rgba(217,119,6,0.1);
+  --red: #DC2626;
+  --red-bg: rgba(220,38,38,0.1);
+  --blue-bg: rgba(37,99,235,0.1);
+  --purple: #7C3AED;
+  --purple-bg: rgba(124,58,237,0.1);
+  --sidebar-w: 270px;
+  --header-h: 58px;
+  --r: 10px;
+  --r-sm: 7px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;
+  background:#0D2137;border-right:1px solid rgba(255,255,255,0.06);
+  display:flex;flex-direction:column;z-index:100;
+  overflow-y:auto;transition:transform .3s ease;
+}
+.sidebar-logo{padding:22px 20px 16px;border-bottom:1px solid rgba(255,255,255,0.07);}
+.logo-mark{display:flex;align-items:center;gap:10px;}
+.logo-icon{width:34px;height:34px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;color:#fff;}
+.brand{font-size:16px;font-weight:700;color:#fff;letter-spacing:-.3px;}
+.sub-brand{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+.sidebar-project{margin:14px 14px 0;padding:12px 14px;background:rgba(37,99,235,0.18);border-radius:var(--r);border:1px solid rgba(37,99,235,0.3);}
+.proj-tag{font-size:9px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;}
+.proj-name{font-size:12.5px;font-weight:600;color:#fff;line-height:1.3;}
+.proj-ref{font-size:10px;color:rgba(255,255,255,0.35);margin-top:3px;font-family:'IBM Plex Mono',monospace;}
+.sidebar-nav{padding:14px 10px;flex:1;}
+.nav-section{font-size:9px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1.2px;padding:8px 10px 4px;margin-top:4px;}
+.nav-item{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;
+  border-radius:var(--r-sm);cursor:pointer;margin:1px 0;
+  font-size:13px;color:rgba(255,255,255,0.6);transition:all .15s;
+  user-select:none;
+}
+.nav-item:hover{background:rgba(255,255,255,0.07);color:#fff;}
+.nav-item.active{background:rgba(37,99,235,0.22);color:#fff;font-weight:500;}
+.nav-item svg{width:15px;height:15px;flex-shrink:0;opacity:.7;}
+.nav-item.active svg{opacity:1;}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--red);color:#fff;}
+.nav-floor-group{margin:2px 0;}
+.nav-floor-toggle{
+  display:flex;align-items:center;gap:9px;padding:7px 10px;
+  border-radius:var(--r-sm);cursor:pointer;font-size:12.5px;color:var(--text2);transition:all .15s;
+}
+.nav-floor-toggle:hover{background:var(--bg3);color:var(--text);}
+.nav-floor-toggle.active{color:var(--accent);}
+.nav-floor-toggle .arrow{margin-left:auto;transition:transform .2s;font-size:10px;opacity:.5;}
+.nav-floor-toggle.open .arrow{transform:rotate(90deg);}
+.nav-floor-children{display:none;padding-left:24px;}
+.nav-floor-children.open{display:block;}
+.nav-floor-child{
+  display:flex;align-items:center;gap:7px;padding:5px 10px;
+  border-radius:var(--r-sm);cursor:pointer;font-size:12px;color:rgba(255,255,255,0.35);
+  transition:all .15s;margin:1px 0;
+}
+.nav-floor-child:hover{color:#fff;background:rgba(255,255,255,0.06);}
+.nav-floor-child.active{color:#93C5FD;}
+.sidebar-footer{padding:14px;border-top:1px solid rgba(255,255,255,0.07);font-size:11px;color:rgba(255,255,255,0.25);font-family:'IBM Plex Mono',monospace;}
+
+/* ── HEADER ── */
+.header{
+  position:fixed;top:0;left:var(--sidebar-w);right:0;height:var(--header-h);
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;z-index:90;
+}
+.header-left{display:flex;align-items:center;gap:14px;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:5px;color:var(--text2);}
+.hamburger svg{width:20px;height:20px;}
+.page-title{font-size:15px;font-weight:700;color:var(--text);}
+.breadcrumb{font-size:11px;color:var(--text3);margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.btn{
+  display:flex;align-items:center;gap:6px;padding:7px 14px;
+  border-radius:var(--r-sm);font-size:12.5px;font-weight:500;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all .15s;border:none;
+}
+.btn-primary{background:var(--accent2);color:#fff;}
+.btn-primary:hover{background:var(--accent);}
+.btn-ghost{background:var(--bg3);color:var(--text2);border:1px solid var(--border2);}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);}
+.btn svg{width:13px;height:13px;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar-w);padding-top:var(--header-h);min-height:100vh;}
+.content{padding:24px 24px 60px;}
+
+/* ── KPI STRIP ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px;}
+.kpi-card{
+  background:var(--bg2);border-radius:var(--r);padding:16px 18px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+}
+.kpi-accent-bar{position:absolute;top:0;left:0;width:100%;height:2px;}
+.kpi-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.kpi-val{font-family:'IBM Plex Mono',monospace;font-size:26px;font-weight:600;color:var(--text);line-height:1;}
+.kpi-sub{font-size:11px;color:var(--text3);margin-top:5px;}
+
+/* ── CARDS ── */
+.card{background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);overflow:hidden;}
+.card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border);}
+.card-title{font-size:13.5px;font-weight:600;color:var(--text);}
+.card-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ── SECTION HEADER ── */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-title{font-size:15px;font-weight:700;color:var(--text);}
+.section-sub{font-size:11px;color:var(--text3);margin-top:2px;}
+
+/* ── DASHBOARD GRID ── */
+.two-col{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-bottom:20px;}
+@media(max-width:1100px){.two-col{grid-template-columns:1fr;}}
+
+/* ── PROGRESS ── */
+.prog-wrap{background:var(--bg3);border-radius:20px;height:6px;overflow:hidden;flex:1;}
+.prog-fill{height:100%;border-radius:20px;transition:width .6s ease;}
+.prog-pct{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--text2);min-width:32px;text-align:right;}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:600;}
+.badge-green{background:var(--green-bg);color:var(--green);}
+.badge-amber{background:var(--amber-bg);color:var(--amber);}
+.badge-red{background:var(--red-bg);color:var(--red);}
+.badge-blue{background:var(--blue-bg);color:var(--accent);}
+.badge-gray{background:var(--bg3);color:var(--text3);}
+.badge-purple{background:var(--purple-bg);color:var(--purple);}
+
+/* ── TABLE ── */
+.data-table{width:100%;border-collapse:collapse;}
+.data-table th{text-align:left;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);padding:10px 16px;background:var(--bg3);border-bottom:1px solid var(--border);}
+.data-table td{padding:12px 16px;border-bottom:1px solid var(--border);vertical-align:middle;font-size:13px;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:rgba(255,255,255,0.02);}
+
+/* ── LOT NAME ── */
+.lot-num{font-size:9px;font-family:'IBM Plex Mono',monospace;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;}
+.lot-name{font-size:13px;font-weight:500;color:var(--text);margin-top:2px;}
+.lot-company{font-size:11px;color:var(--text3);margin-top:1px;}
+
+/* ── ANOMALY ITEMS ── */
+.anomaly-item{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .12s;}
+.anomaly-item:last-child{border-bottom:none;}
+.anomaly-item:hover{background:rgba(255,255,255,0.02);}
+.an-dot{width:7px;height:7px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.an-dot.crit{background:var(--red);}
+.an-dot.warn{background:var(--amber);}
+.an-dot.info{background:var(--accent);}
+.an-title{font-size:12.5px;font-weight:500;color:var(--text);}
+.an-lot{font-size:10.5px;color:var(--accent);margin-top:2px;}
+.an-meta{font-size:10.5px;color:var(--text3);margin-top:1px;}
+
+/* ── ACTION BTN ── */
+.action-btn{
+  background:var(--bg3);border:1px solid var(--border2);border-radius:6px;padding:4px 9px;
+  cursor:pointer;color:var(--text2);font-size:11.5px;font-family:'Outfit',sans-serif;
+  transition:all .15s;
+}
+.action-btn:hover{color:var(--text);border-color:var(--text3);}
+.action-btn.danger:hover{color:var(--red);border-color:var(--red);}
+
+/* ── FLOOR OVERVIEW ── */
+.floor-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;border-bottom:1px solid var(--border);
+}
+.floor-title-block{display:flex;align-items:center;gap:12px;}
+.floor-icon{
+  width:36px;height:36px;border-radius:8px;background:var(--blue-bg);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--accent);
+}
+.floor-name{font-size:14px;font-weight:700;color:var(--text);}
+.floor-sub{font-size:11px;color:var(--text3);margin-top:1px;}
+.floor-kpi-strip{display:flex;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--border);}
+.floor-kpi{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:10px 14px;min-width:110px;
+}
+.fkpi-label{font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;}
+.fkpi-val{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;color:var(--text);margin-top:3px;}
+
+/* ── LOT DETAIL ACCORDION ── */
+.lot-accordion{border-bottom:1px solid var(--border);}
+.lot-accordion:last-child{border-bottom:none;}
+.lot-acc-header{
+  display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;
+  transition:background .12s;
+}
+.lot-acc-header:hover{background:rgba(255,255,255,0.02);}
+.lot-acc-arrow{font-size:10px;color:var(--text3);transition:transform .2s;margin-right:2px;}
+.lot-acc-header.open .lot-acc-arrow{transform:rotate(90deg);}
+.lot-acc-name{font-size:13px;font-weight:600;color:var(--text);flex:1;}
+.lot-acc-body{display:none;padding:0 18px 14px;background:rgba(0,0,0,0.15);}
+.lot-acc-body.open{display:block;}
+
+/* ── PARTIE TABLE ── */
+.partie-section{margin-bottom:12px;}
+.partie-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;background:var(--bg3);border-radius:var(--r-sm);margin-bottom:6px;
+  cursor:pointer;
+}
+.partie-name{font-size:12px;font-weight:600;color:var(--text2);}
+.partie-body{padding:6px 0;}
+.attr-row{
+  display:flex;align-items:center;gap:10px;padding:6px 12px;
+  border-radius:var(--r-sm);transition:background .1s;
+}
+.attr-row:hover{background:var(--bg3);}
+.attr-key{font-size:11.5px;color:var(--text3);min-width:130px;font-weight:500;}
+.attr-val{font-size:12px;color:var(--text);flex:1;}
+.attr-actions{display:flex;gap:4px;opacity:0;transition:opacity .15s;}
+.attr-row:hover .attr-actions{opacity:1;}
+
+/* ── ADD BUTTONS ── */
+.add-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 12px;
+  background:none;border:1px dashed var(--border2);border-radius:var(--r-sm);
+  font-size:11.5px;color:var(--text3);cursor:pointer;font-family:'Outfit',sans-serif;
+  transition:all .15s;margin-top:6px;
+}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border-radius:var(--r);width:100%;max-width:500px;max-height:90vh;overflow-y:auto;border:1px solid var(--border2);box-shadow:0 24px 60px rgba(0,0,0,0.5);}
+.modal-lg{max-width:680px;}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border);}
+.modal-title{font-size:15px;font-weight:700;color:var(--text);}
+.modal-close{background:none;border:none;cursor:pointer;font-size:20px;color:var(--text3);padding:2px 6px;border-radius:4px;transition:all .1s;}
+.modal-close:hover{background:var(--bg3);color:var(--text);}
+.modal-body{padding:22px;}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--border);}
+.form-row{margin-bottom:16px;}
+.form-label{display:block;font-size:10.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:8px 11px;background:var(--bg3);border:1px solid var(--border2);
+  border-radius:var(--r-sm);font-size:13px;font-family:'Outfit',sans-serif;color:var(--text);
+  outline:none;transition:border .15s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.15);}
+.form-select option{background:#fff;}
+.form-textarea{resize:vertical;min-height:75px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-cancel{background:none;border:1px solid var(--border2);border-radius:var(--r-sm);padding:7px 16px;font-size:12.5px;cursor:pointer;font-family:'Outfit',sans-serif;color:var(--text2);transition:all .15s;}
+.btn-cancel:hover{border-color:var(--text3);color:var(--text);}
+
+/* ── ATTR DYNAMIC EDITOR ── */
+.attr-editor-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.attr-editor-row{display:flex;gap:8px;align-items:center;}
+.attr-editor-row .form-input{flex:1;}
+.attr-remove{background:none;border:none;cursor:pointer;color:var(--text3);font-size:16px;padding:0 4px;transition:color .1s;}
+.attr-remove:hover{color:var(--red);}
+
+/* ── GLOBAL PROGRESS MATRIX ── */
+.matrix-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.matrix-cell{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px 16px;cursor:pointer;transition:border-color .15s;
+}
+.matrix-cell:hover{border-color:var(--border2);}
+.matrix-floor{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.matrix-lots{display:flex;flex-direction:column;gap:5px;}
+.matrix-lot-row{display:flex;align-items:center;gap:8px;}
+.matrix-lot-name{font-size:10.5px;color:var(--text3);width:90px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ── TOAST ── */
+.toast-wrap{position:fixed;bottom:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:7px;}
+.toast{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:10px 16px;border-radius:var(--r-sm);font-size:12.5px;box-shadow:0 4px 20px rgba(0,0,0,0.4);animation:slideIn .3s ease;display:flex;align-items:center;gap:9px;min-width:240px;}
+.toast.success{border-left:3px solid var(--green);}
+.toast.error{border-left:3px solid var(--red);}
+@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+/* ── SIDEBAR OVERLAY ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:99;}
+.sidebar-overlay.open{display:block;}
+
+/* ── EMPTY STATE ── */
+.empty-state{padding:36px;text-align:center;color:var(--text3);font-size:12.5px;}
+.empty-state svg{width:32px;height:32px;margin-bottom:10px;opacity:.3;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .header{left:0;}
+  .hamburger{display:flex;align-items:center;}
+  .content{padding:14px 12px 60px;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);}
+  .hide-mobile{display:none!important;}
+  .two-col{grid-template-columns:1fr;}
+}
+
+/* ── FLOOR NAV PILLS ── */
+.floor-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.floor-pill{
+  padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;
+  background:var(--bg3);border:1px solid var(--border);color:var(--text2);
+  transition:all .15s;
+}
+.floor-pill:hover{border-color:var(--border2);color:var(--text);}
+.floor-pill.active{background:var(--blue-bg);border-color:var(--accent);color:var(--accent);}
+
+/* ── GANTT ── */
+.gantt-wrap{overflow-x:auto;}
+.gantt-table{width:100%;border-collapse:collapse;min-width:500px;}
+.gantt-table th{font-size:9.5px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;padding:7px 8px;background:var(--bg3);border-bottom:1px solid var(--border);text-align:center;}
+.gantt-table th.name-col{text-align:left;width:150px;}
+.gantt-table td{padding:5px 3px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.gantt-table td.name-col{padding:5px 10px;font-size:11.5px;color:var(--text);font-weight:500;}
+.gantt-bar{height:14px;border-radius:4px;display:flex;align-items:center;padding:0 5px;font-size:9px;font-weight:600;color:rgba(255,255,255,.8);}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      </div>
+      <div>
+        <div class="brand">ChantierPro</div>
+        <div class="sub-brand">Suivi de chantier</div>
+      </div>
+    </div>
+  </div>
+  <div class="sidebar-project">
+    <div class="proj-tag">Projet actif</div>
+    <div class="proj-name">Présidence du Ministère Public</div>
+    <div class="proj-ref">REF-2025-PMP-001</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Navigation</div>
+    <div class="nav-item active" id="nav-dashboard" onclick="showView('dashboard',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Vue d'ensemble
+    </div>
+    <div class="nav-item" id="nav-anomalies" onclick="showView('anomalies',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Anomalies
+      <span class="nav-badge" id="nav-badge">0</span>
+    </div>
+
+    <div class="nav-section" style="margin-top:10px;">Niveaux</div>
+    <div id="floor-nav"></div>
+  </nav>
+  <div class="sidebar-footer">v2.0 · <span id="today-date"></span></div>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <button class="hamburger" onclick="toggleSidebar()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <div>
+      <div class="page-title" id="page-title">Vue d'ensemble</div>
+      <div class="breadcrumb" id="breadcrumb">Présidence du Ministère Public</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="btn btn-ghost hide-mobile" onclick="openModal('lot-modal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nouveau lot
+    </button>
+    <button class="btn btn-primary" onclick="openModal('anomaly-modal')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+      <span class="btn-text">Anomalie</span>
+    </button>
+    <div class="avatar">AB</div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div id="view-dashboard">
+      <div class="kpi-grid" id="kpi-grid"></div>
+
+      <div class="two-col">
+        <!-- Progress matrix -->
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Matrice d'avancement</div><div class="card-sub">Par niveau et par lot</div></div>
+          </div>
+          <div style="padding:16px;" id="dash-matrix"></div>
+        </div>
+
+        <!-- Anomalies -->
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Anomalies récentes</div><div class="card-sub">Signalements ouverts</div></div>
+            <button class="btn btn-primary" onclick="openModal('anomaly-modal')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="anomaly-list-dash"></div>
+        </div>
+      </div>
+
+      <!-- Per-floor quick cards -->
+      <div class="section-header" style="margin-top:4px;">
+        <div><div class="section-title">Avancement par niveau</div><div class="section-sub">Cliquer pour accéder au détail</div></div>
+      </div>
+      <div class="matrix-grid" id="floor-cards-grid"></div>
+    </div>
+
+    <!-- ══ ANOMALIES VIEW ══ -->
+    <div id="view-anomalies" style="display:none;">
+      <div class="section-header">
+        <div><div class="section-title">Registre des anomalies</div><div class="section-sub">Tous les signalements</div></div>
+        <button class="btn btn-primary" onclick="openModal('anomaly-modal')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Signaler
+        </button>
+      </div>
+      <div class="card" id="anomalies-full"></div>
+    </div>
+
+    <!-- ══ FLOOR VIEW ══ -->
+    <div id="view-floor" style="display:none;">
+      <div id="floor-content"></div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ══ MODAL: Ajouter LOT ══ -->
+<div class="modal-overlay" id="lot-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="lot-modal-title">Ajouter un lot</div>
+      <button class="modal-close" onclick="closeModal('lot-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Niveau</label>
+        <select class="form-select" id="lot-floor">
+          <option value="">-- Choisir un niveau --</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Nom du lot</label>
+        <input class="form-input" id="lot-name" placeholder="ex: CA (Contrôle d'Accès)">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Entreprise intervenante</label>
+        <input class="form-input" id="lot-company" placeholder="ex: SARL Sécurité Plus">
+      </div>
+      <div class="form-row-2">
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Date début</label>
+          <input class="form-input" id="lot-start" type="date">
+        </div>
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Date fin prévue</label>
+          <input class="form-input" id="lot-end" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Avancement (%)</label>
+        <input class="form-input" id="lot-pct" type="number" min="0" max="100" placeholder="0">
+      </div>
+      <div class="form-row">
+        <label class="form-label">Statut</label>
+        <select class="form-select" id="lot-status">
+          <option value="Non démarré">Non démarré</option>
+          <option value="En cours" selected>En cours</option>
+          <option value="En retard">En retard</option>
+          <option value="Terminé">Terminé</option>
+          <option value="En attente">En attente</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('lot-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="saveLot()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Ajouter PARTIE ══ -->
+<div class="modal-overlay" id="partie-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="partie-modal-title">Ajouter une partie</div>
+      <button class="modal-close" onclick="closeModal('partie-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Zone / Local</label>
+        <input class="form-input" id="partie-zone" placeholder="ex: Bureau 101, Couloir Nord...">
+      </div>
+      <div class="form-row-2">
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Unité</label>
+          <input class="form-input" id="partie-unite" placeholder="ex: m², U, ml">
+        </div>
+        <div class="form-row" style="margin:0">
+          <label class="form-label">% Avancement</label>
+          <input class="form-input" id="partie-pct" type="number" min="0" max="100" placeholder="0">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Statut</label>
+          <select class="form-select" id="partie-status">
+            <option value="Non démarré">Non démarré</option>
+            <option value="En cours" selected>En cours</option>
+            <option value="En retard">En retard</option>
+            <option value="Terminé">Terminé</option>
+          </select>
+        </div>
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Fin prévue</label>
+          <input class="form-input" id="partie-fin" type="date">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Responsable</label>
+          <input class="form-input" id="partie-resp" placeholder="ex: Chef de chantier">
+        </div>
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Lien Plan PDF</label>
+          <input class="form-input" id="partie-lien" placeholder="https://...">
+        </div>
+      </div>
+
+      <!-- Dynamic attributes -->
+      <div class="form-row" style="margin-top:4px;">
+        <label class="form-label">Attributs supplémentaires</label>
+        <div class="attr-editor-list" id="attr-editor-list"></div>
+        <button class="add-btn" onclick="addAttrField()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Ajouter un attribut
+        </button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('partie-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="savePartie()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL: Anomalie ══ -->
+<div class="modal-overlay" id="anomaly-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Signaler une anomalie</div>
+      <button class="modal-close" onclick="closeModal('anomaly-modal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-label">Titre</label>
+        <input class="form-input" id="an-title" placeholder="ex: Fissure façade Nord">
+      </div>
+      <div class="form-row-2">
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Niveau</label>
+          <select class="form-select" id="an-floor">
+            <option value="">-- Choisir --</option>
+          </select>
+        </div>
+        <div class="form-row" style="margin:0">
+          <label class="form-label">Lot</label>
+          <select class="form-select" id="an-lot">
+            <option value="">-- Choisir --</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Gravité</label>
+        <select class="form-select" id="an-severity">
+          <option value="info">Information</option>
+          <option value="warn">Avertissement</option>
+          <option value="crit" selected>Critique</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Description</label>
+        <textarea class="form-textarea" id="an-desc" placeholder="Décrivez l'anomalie..."></textarea>
+      </div>
+      <div class="form-row">
+        <label class="form-label">Responsable</label>
+        <input class="form-input" id="an-resp" placeholder="ex: Chef de chantier">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('anomaly-modal')">Annuler</button>
+      <button class="btn btn-primary" onclick="saveAnomaly()">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast-wrap"></div>
+
+<script>
+// ══════════════ DATA MODEL ══════════════
+const FLOORS = [
+  'Sous-Sol 3','Sous-Sol 2','Sous-Sol 1','RDC','RDJ',
+  'Mezzanine','Étage 1','Étage 2','Étage 3','Étage 4','Étage 5','Terrasse'
+];
+const DEFAULT_LOTS = [
+  'CA (Contrôle d\'Accès)',
+  'VS (Vidéo Surveillance)',
+  'Anomalie Bureau',
+  'Courant Fort',
+  'Courant Faible'
+];
+
+// floors: { [floorName]: { lots: [{ id, name, company, pct, status, start, end, parties:[] }] } }
+let data = {};
+let anomalies = [];
+let _nextId = 1;
+let _editLotCtx = null;   // {floorName, lotId}
+let _editPartieCtx = null; // {floorName, lotId, partieId}
+
+function uid(){ return _nextId++; }
+
+// Initialize floors with default lots
+FLOORS.forEach(f => {
+  data[f] = { lots: DEFAULT_LOTS.map(name => ({
+    id: uid(), name, company:'', pct:0, status:'Non démarré', start:'', end:'', parties:[]
+  }))};
+});
+
+// ══════════════ ROUTER ══════════════
+let currentView = 'dashboard';
+let currentFloor = null;
+
+function showView(v, navEl) {
+  ['dashboard','anomalies','floor'].forEach(name => {
+    document.getElementById('view-'+name).style.display = name===v ? '' : 'none';
+  });
+  document.querySelectorAll('.nav-item, .nav-floor-child').forEach(el => el.classList.remove('active'));
+  if(navEl) navEl.classList.add('active');
+  currentView = v;
+  renderAll();
+  closeSidebar();
+}
+
+function showFloor(floorName) {
+  currentFloor = floorName;
+  document.getElementById('page-title').textContent = floorName;
+  document.getElementById('breadcrumb').textContent = 'Présidence du Ministère Public › ' + floorName;
+  showView('floor', null);
+  // Highlight nav
+  document.querySelectorAll('.nav-floor-child').forEach(el => {
+    el.classList.toggle('active', el.dataset.floor === floorName);
+  });
+}
+
+// ══════════════ NAV BUILD ══════════════
+function buildFloorNav() {
+  const container = document.getElementById('floor-nav');
+  const groups = [
+    { label:'Sous-Sols', floors:['Sous-Sol 3','Sous-Sol 2','Sous-Sol 1'] },
+    { label:'Niveaux Principaux', floors:['RDC','RDJ','Mezzanine'] },
+    { label:'Étages', floors:['Étage 1','Étage 2','Étage 3','Étage 4','Étage 5'] },
+    { label:'Toiture', floors:['Terrasse'] },
+  ];
+  container.innerHTML = groups.map((g,gi) => `
+    <div class="nav-floor-group">
+      <div class="nav-floor-toggle" onclick="toggleFloorGroup(${gi})">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        ${g.label}
+        <span class="arrow">›</span>
+      </div>
+      <div class="nav-floor-children" id="fg-${gi}">
+        ${g.floors.map(f => `
+          <div class="nav-floor-child" data-floor="${f}" onclick="showFloor('${f}')">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+            ${f}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleFloorGroup(gi) {
+  const toggle = document.querySelector(`.nav-floor-group:nth-child(${gi+1}) .nav-floor-toggle`);
+  const children = document.getElementById('fg-'+gi);
+  toggle.classList.toggle('open');
+  children.classList.toggle('open');
+}
+
+// ══════════════ KPIs ══════════════
+function calcGlobalStats() {
+  let totalLots=0, doneLots=0, wipLots=0, totalPct=0;
+  FLOORS.forEach(f => {
+    data[f].lots.forEach(l => {
+      totalLots++;
+      totalPct += l.pct;
+      if(l.status==='Terminé') doneLots++;
+      if(l.status==='En cours') wipLots++;
+    });
+  });
+  const avg = totalLots ? Math.round(totalPct/totalLots) : 0;
+  const openAn = anomalies.filter(a=>a.open);
+  const critAn = openAn.filter(a=>a.severity==='crit').length;
+  return {avg, totalLots, doneLots, wipLots, openAn:openAn.length, critAn};
+}
+
+function renderKPIs() {
+  const s = calcGlobalStats();
+  document.getElementById('kpi-grid').innerHTML = `
+    <div class="kpi-card"><div class="kpi-accent-bar" style="background:var(--accent)"></div>
+      <div class="kpi-label">Avancement Global</div>
+      <div class="kpi-val">${s.avg}%</div>
+      <div class="kpi-sub">${FLOORS.length} niveaux · ${s.totalLots} lots</div>
+    </div>
+    <div class="kpi-card"><div class="kpi-accent-bar" style="background:var(--green)"></div>
+      <div class="kpi-label">Lots Terminés</div>
+      <div class="kpi-val">${s.doneLots}</div>
+      <div class="kpi-sub">/ ${s.totalLots} lots totaux</div>
+    </div>
+    <div class="kpi-card"><div class="kpi-accent-bar" style="background:var(--amber)"></div>
+      <div class="kpi-label">En Cours</div>
+      <div class="kpi-val">${s.wipLots}</div>
+      <div class="kpi-sub">lots actifs</div>
+    </div>
+    <div class="kpi-card"><div class="kpi-accent-bar" style="background:var(--red)"></div>
+      <div class="kpi-label">Anomalies Ouvertes</div>
+      <div class="kpi-val">${s.openAn}</div>
+      <div class="kpi-sub">dont ${s.critAn} critique${s.critAn>1?'s':''}</div>
+    </div>
+  `;
+  document.getElementById('nav-badge').textContent = s.openAn;
+}
+
+// ══════════════ PROGRESS COLOR ══════════════
+function pcolor(pct, status) {
+  if(status==='Terminé') return 'var(--green)';
+  if(status==='En retard') return 'var(--red)';
+  if(pct>=70) return 'var(--accent)';
+  if(pct>=30) return 'var(--amber)';
+  return 'var(--text3)';
+}
+
+function statusBadge(s) {
+  const map = {'Terminé':'badge-green','En cours':'badge-blue','En retard':'badge-red','Non démarré':'badge-gray','En attente':'badge-amber'};
+  return `<span class="badge ${map[s]||'badge-gray'}">${s}</span>`;
+}
+
+// ══════════════ DASHBOARD MATRIX ══════════════
+function renderDashMatrix() {
+  const el = document.getElementById('dash-matrix');
+  el.innerHTML = '<table class="data-table" style="font-size:12px;"><thead><tr><th>Niveau</th>' +
+    DEFAULT_LOTS.map(l=>`<th class="hide-mobile">${l.replace(/\s*\(.*\)/,'')}</th>`).join('') +
+    '<th>Global</th></tr></thead><tbody>' +
+    FLOORS.map(f => {
+      const lots = data[f].lots;
+      const avg = lots.length ? Math.round(lots.reduce((a,l)=>a+l.pct,0)/lots.length) : 0;
+      const lotCells = DEFAULT_LOTS.map(dn => {
+        const lot = lots.find(l=>l.name===dn);
+        const pct = lot ? lot.pct : 0;
+        const st = lot ? lot.status : 'Non démarré';
+        return `<td class="hide-mobile"><div style="display:flex;align-items:center;gap:6px;">
+          <div class="prog-wrap" style="width:60px"><div class="prog-fill" style="width:${pct}%;background:${pcolor(pct,st)}"></div></div>
+          <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--text3)">${pct}%</span>
+        </div></td>`;
+      }).join('');
+      return `<tr onclick="showFloor('${f}')" style="cursor:pointer">
+        <td><span style="font-size:12px;font-weight:600;color:var(--text)">${f}</span></td>
+        ${lotCells}
+        <td>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="prog-wrap" style="width:55px"><div class="prog-fill" style="width:${avg}%;background:var(--accent)"></div></div>
+            <span style="font-size:11px;font-family:'IBM Plex Mono',monospace;color:var(--text);font-weight:600">${avg}%</span>
+          </div>
+        </td>
+      </tr>`;
+    }).join('') + '</tbody></table>';
+}
+
+function renderFloorCards() {
+  const el = document.getElementById('floor-cards-grid');
+  el.innerHTML = FLOORS.map(f => {
+    const lots = data[f].lots;
+    const avg = lots.length ? Math.round(lots.reduce((a,l)=>a+l.pct,0)/lots.length) : 0;
+    return `<div class="matrix-cell" onclick="showFloor('${f}')">
+      <div class="matrix-floor">${f}</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <div class="prog-wrap"><div class="prog-fill" style="width:${avg}%;background:var(--accent)"></div></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;color:var(--text)">${avg}%</span>
+      </div>
+      <div class="matrix-lots">
+        ${lots.slice(0,5).map(l=>`
+          <div class="matrix-lot-row">
+            <div class="matrix-lot-name">${l.name.replace(/\s*\(.*\)/,'')}</div>
+            <div class="prog-wrap"><div class="prog-fill" style="width:${l.pct}%;background:${pcolor(l.pct,l.status)}"></div></div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--text3);min-width:28px;text-align:right">${l.pct}%</span>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════ ANOMALIES ══════════════
+function anCard(a) {
+  const floorLot = a.floorName ? `${a.floorName} › ${a.lotName||''}` : (a.lotName||'—');
+  return `<div class="anomaly-item">
+    <div class="an-dot ${a.severity}"></div>
+    <div style="flex:1;min-width:0;">
+      <div class="an-title">${a.title}</div>
+      <div class="an-lot">${floorLot}</div>
+      <div class="an-meta">${a.resp||'—'} · ${a.date} · ${a.open?'<span style="color:var(--red)">Ouvert</span>':'<span style="color:var(--green)">Fermé</span>'}</div>
+    </div>
+    <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+      ${a.severity==='crit'?'<span class="badge badge-red">Critique</span>':a.severity==='warn'?'<span class="badge badge-amber">Avertissement</span>':'<span class="badge badge-blue">Info</span>'}
+      ${a.open?`<button class="action-btn" onclick="closeAnomaly(${a.id})">Fermer</button>`:''}
+    </div>
+  </div>`;
+}
+
+function renderAnomalies() {
+  const open = anomalies.filter(a=>a.open);
+  const dash = document.getElementById('anomaly-list-dash');
+  if(dash) dash.innerHTML = open.length ? open.slice(0,6).map(anCard).join('') :
+    '<div class="empty-state">Aucune anomalie ouverte</div>';
+
+  const full = document.getElementById('anomalies-full');
+  if(full) full.innerHTML = anomalies.length ? anomalies.map(anCard).join('') :
+    '<div class="empty-state">Aucune anomalie enregistrée</div>';
+}
+
+function closeAnomaly(id) {
+  const a = anomalies.find(x=>x.id===id);
+  if(a){ a.open=false; renderAll(); toast('Anomalie fermée','success'); }
+}
+
+// ══════════════ FLOOR VIEW ══════════════
+function renderFloorView() {
+  if(!currentFloor) return;
+  const floor = data[currentFloor];
+  const lots = floor.lots;
+  const avg = lots.length ? Math.round(lots.reduce((a,l)=>a+l.pct,0)/lots.length) : 0;
+  const done = lots.filter(l=>l.status==='Terminé').length;
+  const retard = lots.filter(l=>l.status==='En retard').length;
+  const floorAn = anomalies.filter(a=>a.floorName===currentFloor && a.open);
+
+  document.getElementById('floor-content').innerHTML = `
+    <div class="card" style="margin-bottom:18px;">
+      <div class="floor-header">
+        <div class="floor-title-block">
+          <div class="floor-icon">${currentFloor.slice(0,3).toUpperCase()}</div>
+          <div>
+            <div class="floor-name">${currentFloor}</div>
+            <div class="floor-sub">Présidence du Ministère Public · ${lots.length} lots</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost hide-mobile" onclick="openAddLotModal('${currentFloor}')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nouveau lot
+          </button>
+        </div>
+      </div>
+      <div class="floor-kpi-strip">
+        <div class="floor-kpi">
+          <div class="fkpi-label">Avancement</div>
+          <div class="fkpi-val">${avg}%</div>
+        </div>
+        <div class="floor-kpi">
+          <div class="fkpi-label">Terminés</div>
+          <div class="fkpi-val" style="color:var(--green)">${done}</div>
+        </div>
+        <div class="floor-kpi">
+          <div class="fkpi-label">En retard</div>
+          <div class="fkpi-val" style="color:${retard>0?'var(--red)':'var(--text)'}">${retard}</div>
+        </div>
+        <div class="floor-kpi">
+          <div class="fkpi-label">Anomalies</div>
+          <div class="fkpi-val" style="color:${floorAn.length>0?'var(--amber)':'var(--text)'}">${floorAn.length}</div>
+        </div>
+      </div>
+
+      <!-- Lots accordion -->
+      <div>
+        ${lots.length===0 ? '<div class="empty-state">Aucun lot pour ce niveau</div>' :
+          lots.map(lot => renderLotAccordion(currentFloor, lot)).join('')
+        }
+        <div style="padding:12px 18px;border-top:1px solid var(--border);">
+          <button class="add-btn" onclick="openAddLotModal('${currentFloor}')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter un lot
+          </button>
+        </div>
+      </div>
+    </div>
+
+    ${floorAn.length>0 ? `
+    <div class="card">
+      <div class="card-header">
+        <div><div class="card-title">Anomalies de ce niveau</div></div>
+      </div>
+      ${floorAn.map(anCard).join('')}
+    </div>` : ''}
+  `;
+}
+
+function renderLotAccordion(floorName, lot) {
+  const clr = pcolor(lot.pct, lot.status);
+  return `
+  <div class="lot-accordion" id="lot-acc-${lot.id}">
+    <div class="lot-acc-header" id="lot-acc-h-${lot.id}" onclick="toggleLotAcc(${lot.id})">
+      <span class="lot-acc-arrow">›</span>
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="lot-acc-name">${lot.name}</span>
+          ${statusBadge(lot.status)}
+        </div>
+        ${lot.company?`<div style="font-size:11px;color:var(--text3);margin-top:2px;">${lot.company}</div>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+        <div class="prog-wrap" style="width:80px"><div class="prog-fill" style="width:${lot.pct}%;background:${clr}"></div></div>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--text2);min-width:30px;">${lot.pct}%</span>
+        <button class="action-btn" onclick="event.stopPropagation();openEditLotModal('${floorName}',${lot.id})">Modifier</button>
+        <button class="action-btn danger" onclick="event.stopPropagation();deleteLot('${floorName}',${lot.id})">Suppr.</button>
+      </div>
+    </div>
+    <div class="lot-acc-body" id="lot-acc-b-${lot.id}">
+      ${renderLotBody(floorName, lot)}
+    </div>
+  </div>`;
+}
+
+function renderLotBody(floorName, lot) {
+  const parties = lot.parties;
+  return `
+    <div style="padding-top:8px;">
+      ${parties.length===0 ? '<div style="padding:8px 0;color:var(--text3);font-size:12px;">Aucune partie saisie</div>' :
+        parties.map(p => renderPartie(floorName, lot.id, p)).join('')
+      }
+      <button class="add-btn" onclick="openAddPartieModal('${floorName}',${lot.id})">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Ajouter une partie
+      </button>
+    </div>`;
+}
+
+function renderPartie(floorName, lotId, p) {
+  const attrs = p.attrs || {};
+  const attrKeys = Object.keys(attrs);
+  return `
+  <div class="partie-section">
+    <div class="partie-header" onclick="togglePartie('partie-${p.id}')">
+      <div>
+        <span class="partie-name">${p.zone||'Zone non définie'}</span>
+        ${p.unite?`<span style="font-size:10px;color:var(--text3);margin-left:8px;">${p.unite}</span>`:''}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="prog-wrap" style="width:60px"><div class="prog-fill" style="width:${p.pct||0}%;background:${pcolor(p.pct,p.status)}"></div></div>
+        <span style="font-size:10px;font-family:'IBM Plex Mono',monospace;color:var(--text3)">${p.pct||0}%</span>
+        ${statusBadge(p.status||'Non démarré')}
+        <button class="action-btn" style="font-size:10px;padding:2px 7px;" onclick="event.stopPropagation();openEditPartieModal('${floorName}',${lotId},${p.id})">✎</button>
+        <button class="action-btn danger" style="font-size:10px;padding:2px 7px;" onclick="event.stopPropagation();deletePartie('${floorName}',${lotId},${p.id})">×</button>
+      </div>
+    </div>
+    <div class="partie-body" id="partie-${p.id}">
+      ${p.resp?`<div class="attr-row"><span class="attr-key">Responsable</span><span class="attr-val">${p.resp}</span></div>`:''}
+      ${p.fin?`<div class="attr-row"><span class="attr-key">Fin prévue</span><span class="attr-val">${p.fin}</span></div>`:''}
+      ${p.lien?`<div class="attr-row"><span class="attr-key">Lien Plan</span><span class="attr-val"><a href="${p.lien}" target="_blank" style="color:var(--accent)">Voir plan ↗</a></span></div>`:''}
+      ${attrKeys.map(k=>`
+        <div class="attr-row">
+          <span class="attr-key">${k}</span>
+          <span class="attr-val">${attrs[k]}</span>
+          <div class="attr-actions">
+            <button class="action-btn danger" style="font-size:10px;padding:1px 6px;" onclick="deleteAttr('${floorName}',${lotId},${p.id},'${k}')">×</button>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+function toggleLotAcc(id) {
+  const h = document.getElementById('lot-acc-h-'+id);
+  const b = document.getElementById('lot-acc-b-'+id);
+  h.classList.toggle('open');
+  b.classList.toggle('open');
+}
+
+function togglePartie(id) {
+  const el = document.getElementById(id);
+  if(el) el.style.display = el.style.display==='none'?'':'none';
+}
+
+// ══════════════ LOT CRUD ══════════════
+function openAddLotModal(floorName) {
+  _editLotCtx = {floorName, lotId:null};
+  document.getElementById('lot-modal-title').textContent = `Ajouter un lot — ${floorName}`;
+  clearLotForm();
+  document.getElementById('lot-floor').value = floorName;
+  openModal('lot-modal');
+}
+
+function openEditLotModal(floorName, lotId) {
+  _editLotCtx = {floorName, lotId};
+  const lot = data[floorName].lots.find(l=>l.id===lotId);
+  if(!lot) return;
+  document.getElementById('lot-modal-title').textContent = `Modifier — ${lot.name}`;
+  document.getElementById('lot-floor').value = floorName;
+  document.getElementById('lot-name').value = lot.name;
+  document.getElementById('lot-company').value = lot.company;
+  document.getElementById('lot-pct').value = lot.pct;
+  document.getElementById('lot-status').value = lot.status;
+  document.getElementById('lot-start').value = lot.start||'';
+  document.getElementById('lot-end').value = lot.end||'';
+  openModal('lot-modal');
+}
+
+function clearLotForm() {
+  ['lot-name','lot-company','lot-pct','lot-start','lot-end'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('lot-status').value='En cours';
+}
+
+function saveLot() {
+  const floorName = document.getElementById('lot-floor').value;
+  const name = document.getElementById('lot-name').value.trim();
+  if(!floorName || !name){ toast('Niveau et nom sont requis','error'); return; }
+  const payload = {
+    name, company:document.getElementById('lot-company').value.trim(),
+    pct:parseInt(document.getElementById('lot-pct').value)||0,
+    status:document.getElementById('lot-status').value,
+    start:document.getElementById('lot-start').value,
+    end:document.getElementById('lot-end').value,
+  };
+  if(_editLotCtx && _editLotCtx.lotId) {
+    const lot = data[_editLotCtx.floorName].lots.find(l=>l.id===_editLotCtx.lotId);
+    if(lot) Object.assign(lot, payload);
+  } else {
+    data[floorName].lots.push({id:uid(), ...payload, parties:[]});
+  }
+  closeModal('lot-modal');
+  renderAll();
+  toast('Lot enregistré','success');
+}
+
+function deleteLot(floorName, lotId) {
+  if(!confirm('Supprimer ce lot et toutes ses parties ?')) return;
+  data[floorName].lots = data[floorName].lots.filter(l=>l.id!==lotId);
+  renderAll();
+  toast('Lot supprimé','success');
+}
+
+// ══════════════ PARTIE CRUD ══════════════
+function openAddPartieModal(floorName, lotId) {
+  _editPartieCtx = {floorName, lotId, partieId:null};
+  document.getElementById('partie-modal-title').textContent = 'Ajouter une partie';
+  clearPartieForm();
+  openModal('partie-modal');
+}
+
+function openEditPartieModal(floorName, lotId, partieId) {
+  _editPartieCtx = {floorName, lotId, partieId};
+  const lot = data[floorName].lots.find(l=>l.id===lotId);
+  const p = lot && lot.parties.find(x=>x.id===partieId);
+  if(!p) return;
+  document.getElementById('partie-modal-title').textContent = `Modifier — ${p.zone||'Partie'}`;
+  document.getElementById('partie-zone').value = p.zone||'';
+  document.getElementById('partie-unite').value = p.unite||'';
+  document.getElementById('partie-pct').value = p.pct||0;
+  document.getElementById('partie-status').value = p.status||'Non démarré';
+  document.getElementById('partie-fin').value = p.fin||'';
+  document.getElementById('partie-resp').value = p.resp||'';
+  document.getElementById('partie-lien').value = p.lien||'';
+  // populate attrs
+  const list = document.getElementById('attr-editor-list');
+  list.innerHTML = '';
+  Object.entries(p.attrs||{}).forEach(([k,v]) => addAttrField(k,v));
+  openModal('partie-modal');
+}
+
+function clearPartieForm() {
+  ['partie-zone','partie-unite','partie-pct','partie-fin','partie-resp','partie-lien'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('partie-status').value='En cours';
+  document.getElementById('attr-editor-list').innerHTML = '';
+}
+
+function addAttrField(key='', val='') {
+  const list = document.getElementById('attr-editor-list');
+  const row = document.createElement('div');
+  row.className = 'attr-editor-row';
+  row.innerHTML = `
+    <input class="form-input attr-key-input" placeholder="Nom attribut" value="${key}" style="max-width:180px;">
+    <input class="form-input attr-val-input" placeholder="Valeur" value="${val}">
+    <button class="attr-remove" onclick="this.parentElement.remove()">×</button>
+  `;
+  list.appendChild(row);
+}
+
+// Recalcule le pct du lot en faisant la moyenne des parties
+function recalcLotPct(lot) {
+  if(!lot.parties || lot.parties.length === 0) return;
+  const avg = Math.round(lot.parties.reduce((s,p) => s + (p.pct||0), 0) / lot.parties.length);
+  lot.pct = avg;
+  if(avg === 100) lot.status = 'Terminé';
+  else if(avg > 0 && lot.status === 'Non démarré') lot.status = 'En cours';
+}
+
+function savePartie() {
+  if(!_editPartieCtx) return;
+  const {floorName, lotId, partieId} = _editPartieCtx;
+  const lot = data[floorName].lots.find(l=>l.id===lotId);
+  if(!lot) return;
+  const zone = document.getElementById('partie-zone').value.trim();
+  if(!zone){ toast('Zone/Local est requis','error'); return; }
+  // Collect attrs
+  const attrs = {};
+  document.querySelectorAll('#attr-editor-list .attr-editor-row').forEach(row => {
+    const k = row.querySelector('.attr-key-input').value.trim();
+    const v = row.querySelector('.attr-val-input').value.trim();
+    if(k) attrs[k] = v;
+  });
+  const payload = {
+    zone, unite:document.getElementById('partie-unite').value.trim(),
+    pct:parseInt(document.getElementById('partie-pct').value)||0,
+    status:document.getElementById('partie-status').value,
+    fin:document.getElementById('partie-fin').value,
+    resp:document.getElementById('partie-resp').value.trim(),
+    lien:document.getElementById('partie-lien').value.trim(),
+    attrs
+  };
+  if(partieId) {
+    const p = lot.parties.find(x=>x.id===partieId);
+    if(p) Object.assign(p, payload);
+  } else {
+    lot.parties.push({id:uid(), ...payload});
+  }
+  recalcLotPct(lot);
+  closeModal('partie-modal');
+  renderAll();
+  toast('Partie enregistrée · Lot recalculé automatiquement','success');
+}
+
+function deletePartie(floorName, lotId, partieId) {
+  const lot = data[floorName] && data[floorName].lots.find(l=>l.id===lotId);
+  if(!lot) return;
+  lot.parties = lot.parties.filter(p=>p.id!==partieId);
+  recalcLotPct(lot);
+  renderAll();
+  toast('Partie supprimée · Lot recalculé','success');
+}
+
+function deleteAttr(floorName, lotId, partieId, key) {
+  const lot = data[floorName] && data[floorName].lots.find(l=>l.id===lotId);
+  const p = lot && lot.parties.find(x=>x.id===partieId);
+  if(p && p.attrs) { delete p.attrs[key]; renderAll(); }
+}
+
+// ══════════════ ANOMALY CRUD ══════════════
+function openModal(id) {
+  if(id==='anomaly-modal') {
+    const floorSel = document.getElementById('an-floor');
+    floorSel.innerHTML = '<option value="">-- Niveau --</option>' + FLOORS.map(f=>`<option value="${f}">${f}</option>`).join('');
+    floorSel.onchange = function() {
+      const f = this.value;
+      const lotSel = document.getElementById('an-lot');
+      if(f && data[f]) {
+        lotSel.innerHTML = '<option value="">-- Lot --</option>' + data[f].lots.map(l=>`<option value="${l.id}">${l.name}</option>`).join('');
+      } else {
+        lotSel.innerHTML = '<option value="">-- Lot --</option>';
+      }
+    };
+  }
+  if(id==='lot-modal') {
+    const sel = document.getElementById('lot-floor');
+    sel.innerHTML = '<option value="">-- Choisir un niveau --</option>' + FLOORS.map(f=>`<option value="${f}">${f}</option>`).join('');
+    if(_editLotCtx && _editLotCtx.floorName) sel.value = _editLotCtx.floorName;
+  }
+  document.getElementById(id).classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target===m) closeModal(m.id); });
+});
+
+function saveAnomaly() {
+  const title = document.getElementById('an-title').value.trim();
+  if(!title){ toast('Le titre est requis','error'); return; }
+  const floorName = document.getElementById('an-floor').value;
+  const lotId = parseInt(document.getElementById('an-lot').value)||null;
+  const lot = floorName && lotId && data[floorName] && data[floorName].lots.find(l=>l.id===lotId);
+  anomalies.unshift({
+    id:uid(),
+    title,
+    floorName: floorName||null,
+    lotName: lot ? lot.name : null,
+    severity: document.getElementById('an-severity').value,
+    desc: document.getElementById('an-desc').value.trim(),
+    resp: document.getElementById('an-resp').value.trim(),
+    date: new Date().toISOString().slice(0,10),
+    open: true
+  });
+  closeModal('anomaly-modal');
+  ['an-title','an-desc','an-resp'].forEach(id=>document.getElementById(id).value='');
+  renderAll();
+  toast('Anomalie enregistrée','success');
+}
+
+// ══════════════ SIDEBAR ══════════════
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+// ══════════════ TOAST ══════════════
+function toast(msg, type='success') {
+  const w = document.getElementById('toast-wrap');
+  const el = document.createElement('div');
+  el.className = 'toast '+(type||'');
+  el.textContent = msg;
+  w.appendChild(el);
+  setTimeout(()=>{ el.style.animation='fadeOut .4s ease forwards'; setTimeout(()=>el.remove(),400); },3000);
+}
+
+// ══════════════ RENDER ALL ══════════════
+function renderAll() {
+  const v = currentView;
+  renderKPIs();
+  renderAnomalies();
+  if(v==='dashboard') { renderDashMatrix(); renderFloorCards(); }
+  if(v==='floor') renderFloorView();
+  if(v==='anomalies') renderAnomalies();
+}
+
+// ══════════════ INIT ══════════════
+document.getElementById('today-date').textContent = new Date().toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
+buildFloorNav();
+renderAll();
+</script>
+</body>
+</html>
